@@ -27,7 +27,7 @@ export default function Footer() {
         {/* ================= BARIS UTAS (Header & Socials) ================= */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-16">
           {/* Logo/Nama Brand */}
-          <div className="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-white uppercase">
+          <div className="font-satoshi text-4xl sm:text-5xl font-medium tracking-tight text-white uppercase">
             FAJARSTY
           </div>
 
@@ -90,7 +90,7 @@ export default function Footer() {
                 </textPath>
               </text>
             </motion.svg>
-            <div className="absolute text-[var(--brand-primary)] text-xl">
+            <div className="absolute text-[var(--brand-primary)] text-3xl sm:text-4xl select-none">
               ✦
             </div>
           </div>

@@ -25,6 +25,11 @@
 
 @theme {
   --font-kenyan: "Kenyan Coffee", sans-serif;
+  --font-satoshi: "Satoshi", sans-serif;
+}
+
+.font-satoshi {
+  font-family: "Satoshi", sans-serif;
 }
 
 html{

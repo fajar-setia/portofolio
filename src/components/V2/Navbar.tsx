@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Sun, Moon, ArrowUpRight, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import ContactModal from "./ContactModal";
 
 interface NavbarProps {
   darkMode: boolean;
@@ -10,6 +11,7 @@ interface NavbarProps {
 export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
   const headerRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [contactModalOpen, setContactModalOpen] = useState(false);
 
   // Set --nav-h tetap sama seperti punyamu
   useEffect(() => {
@@ -59,60 +61,63 @@ export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
     <>
       <header
         ref={headerRef}
-        className="fixed top-0 left-0 right-0 z-50 px-6 py-2 md:px-12 lg:px-16 flex items-center justify-between bg-[var(--bg-main)]/80 backdrop-blur-md"
+        className="fixed top-0 left-0 right-0 z-50 py-2 bg-[var(--bg-main)]/80 backdrop-blur-md"
       >
-        {/* Logo */}
-        <a
-          href="#home"
-          onClick={(e) => handleNavClick(e, "#home")}
-          className="text-xl font-bold tracking-tight"
-        >
-          FajarSty<span className="text-[var(--brand-primary)]">.</span>
-        </a>
-
-        {/* Navigation Links (Desktop) */}
-        <nav className="hidden md:flex items-center gap-8 text-[14px] font-medium text-[var(--text-primary)]">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
-              className="hover:opacity-70 transition-opacity"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Actions */}
-        <div className="flex items-center gap-3 md:gap-4">
-          <button
-            onClick={toggleDarkMode}
-            aria-label="Toggle Dark Mode"
-            className="p-2 rounded-full bg-[var(--card-bg)] border border-[var(--border-color)] text-[var(--text-primary)] shadow-sm hover:scale-105 transition-all cursor-pointer"
-          >
-            {darkMode ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-
+        <div className="w-full max-w-[1500px] mx-auto px-4 md:px-8 lg:px-12 flex items-center justify-between relative">
+          {/* Logo */}
           <a
-            href="#contact"
-            onClick={(e) => handleNavClick(e, "#contact")}
-            className="hidden sm:flex items-center gap-2 bg-[var(--brand-primary)] text-xs text-white px-4 py-2 rounded-full font-medium hover:opacity-90 transition-all shadow-md"
+            href="#home"
+            onClick={(e) => handleNavClick(e, "#home")}
+            className="text-[20px] font-bold tracking-tight text-[var(--text-primary)]"
           >
-            Contact
-            <span className="bg-white/20 p-1 rounded-full">
-              <ArrowUpRight size={14} />
-            </span>
+            FajarSty<span className="text-[var(--brand-primary)]">.</span>
           </a>
 
-          {/* Hamburger (Mobile) */}
-          <button
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label="Toggle Menu"
-            className="md:hidden p-2 rounded-full bg-[var(--card-bg)] border border-[var(--border-color)] text-[var(--text-primary)] shadow-sm cursor-pointer"
-          >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          {/* Navigation Links (Desktop) */}
+          <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-8 text-[20px] font-medium text-[var(--text-primary)]">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className="hover:opacity-70 transition-opacity"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Actions */}
+          <div className="flex items-center gap-3 md:gap-4">
+            <button
+              onClick={toggleDarkMode}
+              aria-label="Toggle Dark Mode"
+              className="w-12 h-12 rounded-full bg-[var(--card-bg)] border border-[var(--border-color)] text-[var(--text-primary)] shadow-sm hover:scale-105 transition-all cursor-pointer flex items-center justify-center shrink-0"
+            >
+              {darkMode ? <Sun size={22} /> : <Moon size={22} />}
+            </button>
+
+            <button
+              onClick={() => setContactModalOpen(true)}
+              className="hidden sm:flex items-center gap-1.5 group cursor-pointer shrink-0"
+            >
+              <span className="bg-[var(--brand-primary)] text-white text-[20px] px-6 h-12 rounded-full font-medium flex items-center justify-center group-hover:opacity-90 transition-all shadow-sm">
+                Contact
+              </span>
+              <span className="bg-[var(--brand-primary)] text-white w-12 h-12 rounded-full flex items-center justify-center group-hover:opacity-90 transition-all shadow-sm">
+                <ArrowUpRight size={22} />
+              </span>
+            </button>
+
+            {/* Hamburger (Mobile) */}
+            <button
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label="Toggle Menu"
+              className="md:hidden p-2 rounded-full bg-[var(--card-bg)] border border-[var(--border-color)] text-[var(--text-primary)] shadow-sm cursor-pointer"
+            >
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -136,17 +141,25 @@ export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
                 {link.label}
               </a>
             ))}
-            <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, "#contact")}
+            <button
+              onClick={() => {
+                setMenuOpen(false);
+                setContactModalOpen(true);
+              }}
               className="mt-2 flex items-center justify-center gap-2 bg-[var(--brand-primary)] text-white px-4 py-3 rounded-xl font-medium"
             >
               Contact
               <ArrowUpRight size={16} />
-            </a>
+            </button>
           </motion.nav>
         )}
       </AnimatePresence>
+
+      {/* Business Card Contact Modal */}
+      <ContactModal
+        isOpen={contactModalOpen}
+        onClose={() => setContactModalOpen(false)}
+      />
     </>
   );
 }
