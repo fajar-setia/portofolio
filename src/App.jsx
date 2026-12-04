@@ -4,7 +4,7 @@ import { Routes, Route } from "react-router-dom";
 
 import Beranda from "./pages/beranda";
 import HomePage from "./pages/v2/HomePage";
-import ProjectDetailPage from "./pages/v2/ProjectDetailPage";
+import ProjectDetailPage from "./components/V2/Home/Detail/ProjectDetailPage";
 
 import LayoutV1 from "./layouts/layoutV1";
 import LayoutV2 from "./layouts/layoutV2";

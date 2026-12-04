@@ -39,12 +39,9 @@ export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
 
     const lenis = (window as any).__lenis;
     if (lenis) {
-      lenis.scrollTo(href, {
-        offset: -20, // sedikit napas di atas section
-        duration: 1.2,
-      });
+      lenis.scrollTo(href);
     } else {
-      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+      document.querySelector(href)?.scrollIntoView();
     }
   };
 

@@ -7,9 +7,17 @@ import HeroFotoBody from "../../../assets/logo/v2/foto_fajar.png";
 
 export default function HeroSection() {
   const socials = [
-    { label: "GitHub", icon: Github, href: "https://github.com/" },
-    { label: "LinkedIn", icon: Linkedin, href: "https://linkedin.com/" },
-    { label: "Instagram", icon: Instagram, href: "https://instagram.com/" },
+    { label: "GitHub", icon: Github, href: "https://github.com/fajar-setia" },
+    {
+      label: "LinkedIn",
+      icon: Linkedin,
+      href: "https://www.linkedin.com/in/setia72/",
+    },
+    {
+      label: "Instagram",
+      icon: Instagram,
+      href: "https://www.instagram.com/fajarpambudiii_/?next=%2Ffajarpambudiii_%2F",
+    },
     { label: "Email", icon: Mail, href: "mailto:fajarsetiapambudi@email.com" },
     { label: "Website", icon: Globe, href: "#" },
   ];
@@ -65,28 +73,29 @@ export default function HeroSection() {
       className="w-full flex flex-col justify-between pb-3 pt-1 box-border overflow-hidden select-none"
       style={{ height: "calc(100dvh - var(--nav-h, 100px) - 1rem)" }}
     >
-      {/* ================= HERO MAIN CONTAINER ================= */}
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
         className="relative w-full flex-1 min-h-0 flex flex-col justify-between items-center overflow-hidden"
       >
-        {/* BIG OVERLAPPING TEXT HEADER (MENAMPUNG SEMUA ELEMEN) */}
         <div className="relative w-full flex-1 min-h-0 flex flex-col justify-between items-center my-auto">
-          {/* 1. Teks Kiri & Kanan dengan Foto di Tengah */}
+          {/* 1. TEKS BESAR & FOTO (Diperbaiki Kelurusannya) */}
           <div className="relative w-full flex-1 min-h-0 flex items-center justify-center my-auto">
-            <div className="w-full max-w-[1250px] mx-auto grid grid-cols-12 items-center text-center font-heading font-bold leading-none tracking-tight text-[var(--text-primary)] uppercase">
+            {/* Pembungkus teks besar dengan batas padding yang sama dengan subtitle */}
+            <div className="w-full max-w-[1250px] mx-auto flex justify-between items-center px-5 sm:px-8 lg:px-12 font-heading font-bold leading-none text-[var(--text-primary)] uppercase">
               <motion.span
                 variants={textLeftVariants}
-                className="font-kenyan col-span-5 text-right pr-2 sm:pr-4 z-10 whitespace-nowrap text-[8.5vw] sm:text-[9.5vw] lg:text-[7rem] tracking-[-0.02em]"
+                // Diubah menjadi text-left agar merapat ke kiri
+                className="font-kenyan text-left z-10 whitespace-nowrap text-[8.5vw] sm:text-[9.5vw] lg:text-[7.5rem] tracking-[-0.02em]"
               >
                 FAJAR SETIA
               </motion.span>
-              <span className="col-span-2" /> {/* Space Tengah Foto */}
+
               <motion.span
                 variants={textRightVariants}
-                className="font-kenyan col-span-5 text-left pl-2 sm:pl-4 z-10 whitespace-nowrap text-[8.5vw] sm:text-[9.5vw] lg:text-[7rem] tracking-[0.15em]"
+                // Diubah menjadi text-right agar merapat ke kanan
+                className="font-kenyan text-right z-10 whitespace-nowrap text-[8.5vw] sm:text-[9.5vw] lg:text-[7.5rem] tracking-[0.1em]"
               >
                 PAMBUDI
               </motion.span>
@@ -104,13 +113,9 @@ export default function HeroSection() {
                   delay: 0.8,
                 },
               }}
-              /* top-[55%] untuk mobile, md:top-[52%] untuk desktop */
               className="absolute top-[55%] md:top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none flex items-center justify-center overflow-visible h-[clamp(150px,35vh,420px)] md:h-[clamp(250px,70vh,510px)]"
             >
-              {/* Glow halus di belakang foto (70%/blur-2xl di mobile, 60%/blur-3xl di desktop) */}
               <div className="absolute inset-0 m-auto w-[70%] md:w-[60%] h-[56%] rounded-full bg-transparent dark:bg-[#C81E23]/60 light:bg-[#C81E23]/95 blur-2xl md:blur-3xl -z-10 transition-all duration-500" />
-
-              {/* Tag Image */}
               <img
                 src={HeroFotoBody}
                 alt="Fajar Setia Pambudi"
@@ -119,29 +124,30 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          {/* 2. SUBTITLE & BUTTONS */}
-          <div className="w-full flex flex-col sm:flex-row items-end justify-between gap-4 px-2 z-10 shrink-0 mb-4 sm:mb-6">
+          {/* 2. SUBTITLE & BUTTONS (Diperbaiki Kelurusannya) */}
+          <div className="w-full max-w-[1250px] mx-auto flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6 sm:gap-4 px-5 sm:px-8 lg:px-12 z-10 shrink-0 mb-6 sm:mb-8 mt-8 sm:mt-0">
             <motion.div
               variants={itemVariants}
-              className="text-center sm:text-left space-y-2 max-w-md mx-auto sm:mx-0 w-full"
+              // Perubahan: text-center & items-center untuk HP, dikembalikan ke left/start untuk layar besar (sm)
+              className="text-center sm:text-left space-y-3 sm:space-y-2 max-w-md w-full flex flex-col items-center sm:items-start"
             >
               <div>
                 <span className="text-xs font-semibold tracking-widest text-[var(--text-secondary)] uppercase block">
                   FULLSTACK DEVELOPER
                 </span>
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-snug pt-0.5 max-w-xs sm:max-w-none mx-auto sm:mx-0">
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-snug pt-1 sm:pt-0.5 w-full">
                   Building clean, functional, and scalable digital experiences.
                 </p>
               </div>
 
-              {/* Tombol Rata Tengah di Mobile, Rata Kiri di Desktop */}
-              <div className="flex items-center justify-center sm:justify-start gap-2.5 pt-1">
+              {/* Perubahan: justify-center untuk tombol di HP */}
+              <div className="flex items-center justify-center sm:justify-start gap-3 sm:gap-2.5 pt-2 sm:pt-1 w-full">
                 <motion.a
                   href="#about"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                  className="bg-[var(--brand-primary)] text-white font-medium px-5 py-2 rounded-xl hover:opacity-90 transition-all shadow-sm text-xs sm:text-sm"
+                  className="bg-[var(--brand-primary)] text-white font-medium px-6 py-2.5 sm:px-5 sm:py-2 rounded-xl hover:opacity-90 transition-all shadow-sm text-xs sm:text-sm"
                 >
                   About Me
                 </motion.a>
@@ -151,17 +157,17 @@ export default function HeroSection() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                  className="bg-[var(--card-bg)] border border-[var(--border-color)] text-[var(--text-primary)] font-medium px-5 py-2 rounded-xl hover:border-[var(--text-primary)] transition-all text-xs sm:text-sm shadow-xs"
+                  className="bg-[var(--card-bg)] border border-[var(--border-color)] text-[var(--text-primary)] font-medium px-6 py-2.5 sm:px-5 sm:py-2 rounded-xl hover:border-[var(--text-primary)] transition-all text-xs sm:text-sm shadow-xs"
                 >
                   See Project
                 </motion.a>
               </div>
             </motion.div>
 
-            {/* Badge Circular */}
+            {/* Badge Circular (Tetap disembunyikan di HP menggunakan "hidden sm:flex" agar tidak merusak centering) */}
             <motion.div
               variants={itemVariants}
-              className="relative w-14 h-14 sm:w-12 sm:h-12 lg:w-14 lg:h-14 flex items-center justify-center shrink-0 self-center sm:self-auto mx-auto sm:mx-0 my-2 sm:my-0"
+              className="relative w-14 h-14 sm:w-12 sm:h-12 lg:w-24 lg:h-24 flex items-center justify-center shrink-0 self-start sm:self-auto my-2 sm:my-0 hidden sm:flex"
             >
               <motion.svg
                 className="w-full h-full"
@@ -180,7 +186,6 @@ export default function HeroSection() {
                   </textPath>
                 </text>
               </motion.svg>
-
               <div className="absolute text-[var(--brand-primary)] text-xs select-none">
                 ✦
               </div>
